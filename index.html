@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>臺中張家祖廟｜360° VR 導覽</title>
+  <style>
+    :root {
+      --bg: #f8f7f3;
+      --paper: #fff;
+      --ink: #252c28;
+      --muted: #63706a;
+      --accent: #9c4b36;
+      --line: #e5e4dc;
+      --green: #496657;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC",
+        "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 1rem; font-weight: 750; color: var(--ink); letter-spacing: .06em; }
+    .course { color: var(--muted); font-size: .85rem; }
+    main { padding: 44px 0 64px; }
+    .intro {
+      position: relative;
+      padding: 38px 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .intro::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: var(--accent);
+    }
+    .classification { color: var(--accent); font-size: .88rem; font-weight: 700; letter-spacing: .1em; margin: 0 0 8px; }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font-size: clamp(1.95rem, 4.8vw, 3.15rem);
+      line-height: 1.3;
+      letter-spacing: .025em;
+      margin-bottom: 14px;
+    }
+    .description { max-width: 880px; color: #424b45; font-size: 1.05rem; }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin: 20px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .91rem;
+    }
+    .fact { display: flex; gap: 8px; align-items: baseline; }
+    .fact strong { color: var(--ink); font-weight: 650; }
+    .source { margin-top: 12px; font-size: .82rem; color: var(--muted); }
+    .tour { margin-top: 34px; }
+    .tour-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 13px; }
+    .tour h2 { font-size: clamp(1.35rem, 3vw, 1.72rem); line-height: 1.35; font-weight: 750; letter-spacing: .02em; }
+    .hint { color: var(--muted); font-size: .89rem; margin-top: 5px; }
+    .external { flex-shrink: 0; font-size: .86rem; font-weight: 600; }
+    .viewer { background: #e8e9e3; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 5px 18px rgba(37,44,40,.055); }
+    .viewer iframe { width: 100%; height: clamp(420px, 65vh, 680px); border: 0; display: block; background: #e8e9e3; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 26px; color: var(--muted); font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 32px); }
+      .header-inner { min-height: 58px; }
+      .brand { font-size: .92rem; }
+      .course { font-size: .75rem; }
+      main { padding: 24px 0 40px; }
+      .intro { padding: 25px 23px 23px; }
+      .description { font-size: .97rem; }
+      .facts { display: grid; gap: 4px; }
+      .tour { margin-top: 26px; }
+      .tour-header { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .viewer iframe { height: clamp(320px, 60vh, 500px); }
+      .viewer, .intro { border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">臺中張家祖廟</div>
+      <span class="course">觀光媒體設計</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="classification">臺中市定古蹟 · 祠堂</p>
+      <h1 id="page-title">張家祖廟 360° VR 導覽</h1>
+      <p class="description">位於臺中市西屯區的張家祖廟，始建於1904年，是祖籍福建漳州的張氏家族祠堂，於1985年指定為古蹟。祖廟朝東，採四合院格局，包含兩進、兩廊及四護龍，前方設有寬敞的前埕、半月池與惜字亭。其左右建築作法各具特色，展現臺灣中部傳統祠堂的建築風貌與宗族文化。</p>
+      <div class="facts">
+        <span class="fact"><strong>興建年代</strong> 1904 年</span>
+        <span class="fact"><strong>地址</strong> 臺中市西屯區安和路 111 號</span>
+      </div>
+      <p class="source">簡介資料來源：<a href="https://www.tchac.taichung.gov.tw/building?pid=7&amp;uid=33" target="_blank" rel="noopener noreferrer">臺中市文化資產處</a>（內容摘述）</p>
+    </section>
+
+    <section class="tour" aria-labelledby="single-title">
+      <div class="tour-header">
+        <div>
+          <h2 id="single-title">單場景 VR</h2>
+          <p class="hint">拖曳畫面即可環顧四周，並可透過原有控制方式縮放。</p>
+        </div>
+        <a class="external" href="https://chinyu-wang.github.io/vr1/" target="_blank" rel="noopener noreferrer">另開原始頁面 ↗</a>
+      </div>
+      <div class="viewer">
+        <iframe src="https://chinyu-wang.github.io/vr1/" title="張家祖廟單場景 360 度環景" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="tour" aria-labelledby="multi-title">
+      <div class="tour-header">
+        <div>
+          <h2 id="multi-title">多場景 VR</h2>
+          <p class="hint">在環景中使用原有的場景導覽功能，探索祖廟不同空間。</p>
+        </div>
+        <a class="external" href="https://chinyu-wang.github.io/vr2/tour" target="_blank" rel="noopener noreferrer">另開原始頁面 ↗</a>
+      </div>
+      <div class="viewer">
+        <iframe src="https://chinyu-wang.github.io/vr2/tour" title="張家祖廟多場景 360 度虛擬導覽" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>靜宜大學觀光事業學系｜觀光媒體設計</span>
+      <a href="#top">回到頁首 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
